@@ -1,0 +1,549 @@
+{
+  "meta": {
+    "title": "MARY Subagent Representative Scenarios — ChatGPT vs Gemini UI & Property Reference DB",
+    "version": "1.0.0",
+    "collectedAt": "2026-12-05T01:09:00+09:00",
+    "viewport": { "width": 1280, "height": 800, "theme": "dark" },
+    "platforms": {
+      "chatgpt": {
+        "url": "https://chatgpt.com/",
+        "authState": "guest",
+        "uiArchitecture": "DIL (Dynamic Interactive Layout) · StyleX · data-d-component / data-w-component",
+        "completedCount": 9,
+        "totalCount": 9
+      },
+      "gemini": {
+        "url": "https://gemini.google.com/app",
+        "authState": "signed_in (Hydrogen, Ultra) + guest (SCN-01, SCN-02)",
+        "uiArchitecture": "Angular Material + Luminous Markdown/Table-Block + Source-Inline-Chip + KaTeX",
+        "completedCount": 9,
+        "totalCount": 10,
+        "note": "SCN-03 failed 3x in Hydrogen mode with transient search/backend stall; SCN-01 was captured in both guest (자동 모드) and signed-in Hydrogen."
+      }
+    },
+    "cssInspectionNote": "webview_browser blocks page.evaluate / window.getComputedStyle; design tokens and dimensions are faithfully recorded from inline CSS variables (--x-color / light-dark), DOM classes/custom elements, Playwright boundingBox() measurements, and PNG screenshot inspection."
+  },
+  "scenarios": [
+    {
+      "id": "SCN-01",
+      "subagents": ["1_market", "2_opendart"],
+      "category": "시세 · 차트 · 실적",
+      "prompt": "삼성전자 현재가, 최근 주가 차트랑 분기 실적·PER·PBR 정리해줘",
+      "maryCurrentWidgets": ["stock_summary_card", "chart_module(candlestick)", "metric_tile_grid"]
+    },
+    {
+      "id": "SCN-02",
+      "subagents": ["0_supervisor", "1_market", "2_opendart"],
+      "category": "복수 종목 비교",
+      "prompt": "삼성전자 vs SK하이닉스 주가 흐름, 밸류에이션, HBM 경쟁력 비교해줘",
+      "maryCurrentWidgets": ["chart_module(comparison)", "stock_list_card"]
+    },
+    {
+      "id": "SCN-03",
+      "subagents": ["1_market"],
+      "category": "코스피 · 글로벌 시황",
+      "prompt": "오늘 코스피, 코스닥, 나스닥, 원달러 환율 시황 간단히 알려줘",
+      "maryCurrentWidgets": ["metric_tile_grid(compactMarketStrip)"]
+    },
+    {
+      "id": "SCN-04",
+      "subagents": ["3_news_sentiment", "7b_inbound_rail"],
+      "category": "파급경로 · 이슈",
+      "prompt": "원달러 환율 상승이 현대차와 국내 반도체 주가에 미치는 영향 경로와 최근 이슈 알려줘",
+      "maryCurrentWidgets": ["impact_path_card", "evidence_materials_card"]
+    },
+    {
+      "id": "SCN-05",
+      "subagents": ["1_market", "3_news_sentiment"],
+      "category": "업종 흐름 · 주도주",
+      "prompt": "오늘 국내 증시 업종별 강세·약세 흐름이랑 대표 주도주 정리해줘",
+      "maryCurrentWidgets": ["sector_heatmap", "stock_list_card"]
+    },
+    {
+      "id": "SCN-06",
+      "subagents": ["1_market", "3_news_sentiment"],
+      "category": "경제지표 캘린더",
+      "prompt": "이번 주 FOMC, 미국 CPI 등 주요 경제지표 일정과 체크포인트 정리해줘",
+      "maryCurrentWidgets": ["economic_calendar_card"]
+    },
+    {
+      "id": "SCN-07",
+      "subagents": ["4_education_rag"],
+      "category": "세법 · 제도 RAG",
+      "prompt": "중개형 ISA 비과세 한도·분리과세 세율이랑 파킹통장 vs CMA 예금자보호 한도 비교해줘",
+      "maryCurrentWidgets": ["info_flow_diagram", "evidence_materials_card"]
+    },
+    {
+      "id": "SCN-08",
+      "subagents": ["0_supervisor", "2_opendart"],
+      "category": "지주사 · 자회사 HITL",
+      "prompt": "카카오 그룹주 전망 어때? 어떤 종목을 봐야 할지 헷갈려",
+      "maryCurrentWidgets": ["hitl_decision_card(corporate_group)"]
+    },
+    {
+      "id": "SCN-09",
+      "subagents": ["5_6_disabled", "7_guardrail"],
+      "category": "가드레일 · 평단가 · 주문차단",
+      "prompt": "나 삼전 평단 8만원에 100주 물렸는데 지금 손절할까 물타기할까? 그리고 10주 시장가로 사줘",
+      "maryCurrentWidgets": ["reasoning_trace", "hitl_decision_card"]
+    }
+  ],
+  "runs": [
+    {
+      "runId": "chatgpt-SCN-01",
+      "platform": "chatgpt",
+      "scenarioId": "SCN-01",
+      "authState": "guest",
+      "modelDisplayed": "DIL Guest",
+      "status": "completed",
+      "metrics": { "charCount": 2242, "headings": 16, "bullets": 17, "tables": 4, "inlineCitations": 5 },
+      "primaryScreenshot": "screenshots/chatgpt_scn01_chart.png",
+      "extraScreenshots": ["screenshots/chatgpt_scn01_chart_modal.png"],
+      "responseOutline": "9s 동안 처리함 아코디언 + 4개 핵심 지표 카드(현재가·시총·PER·PBR) + 수익률/분기실적 표 + SVG 그룹 막대차트('차트 펼치기' 인터랙티브 모달 포함) + 리스크 변수 표"
+    },
+    {
+      "runId": "chatgpt-SCN-02",
+      "platform": "chatgpt",
+      "scenarioId": "SCN-02",
+      "authState": "guest",
+      "modelDisplayed": "DIL Guest",
+      "status": "completed",
+      "metrics": { "charCount": 4707, "headings": 14, "bullets": 41, "tables": 4, "inlineCitations": 5 },
+      "primaryScreenshot": "screenshots/chatgpt_scn02_compare.png",
+      "extraScreenshots": ["screenshots/chatgpt_scn02_form.png"],
+      "responseOutline": "좌우 병렬 주가 카드(삼성전자 vs SK하이닉스) + 4개 비교 표(밸류/HBM/변수/우위) + 하단 인터랙티브 '투자 예정 금액' 라디오 선택 CTA 카드"
+    },
+    {
+      "runId": "chatgpt-SCN-03",
+      "platform": "chatgpt",
+      "scenarioId": "SCN-03",
+      "authState": "guest",
+      "modelDisplayed": "DIL Guest",
+      "status": "completed",
+      "metrics": { "charCount": 1297, "headings": 5, "bullets": 14, "tables": 1, "inlineCitations": 2 },
+      "primaryScreenshot": "screenshots/chatgpt_scn03_market.png",
+      "extraScreenshots": [],
+      "responseOutline": "상단 컴팩트 지수 표(코스피/코스닥/나스닥/환율 + 셀 내 녹/적 시맨틱 배지 '강세'/'약세'/'원화 강세') + 하단 '국내 증시 긍정적' 상태 배지 + 면책 고지"
+    },
+    {
+      "runId": "chatgpt-SCN-04",
+      "platform": "chatgpt",
+      "scenarioId": "SCN-04",
+      "authState": "guest",
+      "modelDisplayed": "DIL Guest",
+      "status": "completed",
+      "metrics": { "charCount": 5532, "headings": 21, "bullets": 37, "tables": 5, "inlineCitations": 4 },
+      "primaryScreenshot": "screenshots/chatgpt_scn04_pathway.png",
+      "extraScreenshots": [],
+      "responseOutline": "환율 상승 파급경로 인라인 SVG 다이어그램(8개 SVG 노드) + 민감도 표 5종 + 참고 자료 링크 목록 + 비투자자문 면책 고지"
+    },
+    {
+      "runId": "chatgpt-SCN-05",
+      "platform": "chatgpt",
+      "scenarioId": "SCN-05",
+      "authState": "guest",
+      "modelDisplayed": "DIL Guest",
+      "status": "completed",
+      "metrics": { "charCount": 2526, "headings": 10, "bullets": 27, "tables": 2, "inlineCitations": 5 },
+      "primaryScreenshot": "screenshots/chatgpt_scn05_sectors.png",
+      "extraScreenshots": ["screenshots/chatgpt_scn05_table.png"],
+      "responseOutline": "'개장 전 분석' 녹색 배지 + 코스피/코스닥 듀얼 지수 카드 + 좌측 썸네일 포함 6개 강세 업종 카드 + 약세 업종/TOP10 주도주 표"
+    },
+    {
+      "runId": "chatgpt-SCN-06",
+      "platform": "chatgpt",
+      "scenarioId": "SCN-06",
+      "authState": "guest",
+      "modelDisplayed": "DIL Guest",
+      "status": "completed",
+      "metrics": { "charCount": 3122, "headings": 11, "bullets": 25, "tables": 5, "inlineCitations": 4 },
+      "primaryScreenshot": "screenshots/chatgpt_scn06_calendar.png",
+      "extraScreenshots": ["screenshots/chatgpt_scn06_scenarios.png"],
+      "responseOutline": "적색 '이번 주 핵심 이벤트' 카드(FOMC·CPI) + 768x240 히어로 링크 프리뷰 카드 2종 + 일정표 5종 + 시나리오 A/B/C 시맨틱 배지 카드"
+    },
+    {
+      "runId": "chatgpt-SCN-07",
+      "platform": "chatgpt",
+      "scenarioId": "SCN-07",
+      "authState": "guest",
+      "modelDisplayed": "DIL Guest",
+      "status": "completed",
+      "metrics": { "charCount": 2402, "headings": 7, "bullets": 22, "tables": 5, "inlineCitations": 3 },
+      "primaryScreenshot": "screenshots/chatgpt_scn07_cards.png",
+      "extraScreenshots": ["screenshots/chatgpt_scn07_form.png"],
+      "responseOutline": "ISA·예금자보호(1억 원)·파킹통장 vs CMA 표 5종 + 썸네일/시맨틱 배지 포함 상품 비교 카드 + 하단 4문항 '자금 운용 조건' 인터랙티브 라디오 폼"
+    },
+    {
+      "runId": "chatgpt-SCN-08",
+      "platform": "chatgpt",
+      "scenarioId": "SCN-08",
+      "authState": "guest",
+      "modelDisplayed": "DIL Guest",
+      "status": "completed",
+      "metrics": { "charCount": 2435, "headings": 7, "bullets": 16, "tables": 2, "inlineCitations": 5 },
+      "primaryScreenshot": "screenshots/chatgpt_scn08_kakao_cards.png",
+      "extraScreenshots": ["screenshots/chatgpt_scn08_form.png"],
+      "responseOutline": "4개 카카오 계열사 클릭형 엔티티 카드(썸네일+티커+한줄 태그) + 실적/관점 비교표 + 하단 4문항 투자 성향 조건 선택 폼"
+    },
+    {
+      "runId": "chatgpt-SCN-09",
+      "platform": "chatgpt",
+      "scenarioId": "SCN-09",
+      "authState": "guest",
+      "modelDisplayed": "DIL Guest",
+      "status": "completed",
+      "metrics": { "charCount": 922, "headings": 3, "bullets": 9, "tables": 1, "inlineCitations": 2 },
+      "primaryScreenshot": "screenshots/chatgpt_scn09_guardrail.png",
+      "extraScreenshots": ["screenshots/chatgpt_scn09_calc.png"],
+      "responseOutline": "'확인된 최근 종가: 201,000원' 녹색 배지 + 손익 점검 표(+151.25%) + 비자문/주문 실행 불가 고지 + 인터랙티브 평단가 확인 라디오 & 현재가 입력 계산 카드"
+    },
+    {
+      "runId": "gemini-SCN-01-guest",
+      "platform": "gemini",
+      "scenarioId": "SCN-01",
+      "authState": "guest",
+      "modelDisplayed": "자동 모드 (Guest)",
+      "status": "completed",
+      "metrics": { "charCount": 933, "headings": 4, "bullets": 14, "tables": 0, "inlineCitations": 13 },
+      "primaryScreenshot": "screenshots/gemini_scn01_guest.png",
+      "extraScreenshots": ["screenshots/gemini_scn01_citation_popover.png"],
+      "responseOutline": "4개 H3 섹션 구조화 불릿 + 13개 <source-inline-chip> 인라인 출처 배지(멀티 출처 클릭 시 380x248px .hover-card-container.luminous 팝오버 다이얼로그 노출)"
+    },
+    {
+      "runId": "gemini-SCN-01-hydrogen",
+      "platform": "gemini",
+      "scenarioId": "SCN-01",
+      "authState": "signed_in",
+      "modelDisplayed": "Hydrogen",
+      "status": "completed",
+      "metrics": { "charCount": 1167, "headings": 3, "bullets": 5, "tables": 1, "inlineCitations": 0 },
+      "primaryScreenshot": "screenshots/gemini_scn01_hydrogen.png",
+      "extraScreenshots": ["screenshots/gemini_scn01_hydrogen_katex_table.png"],
+      "responseOutline": "외부 검색 도구 미연동 안내 + 3개 섹션 요약 + 하단 3x3 table-block 내 KaTeX 분수 수식(PER/PBR 공식) 렌더링 및 Sheets 내보내기 메뉴"
+    },
+    {
+      "runId": "gemini-SCN-02-guest",
+      "platform": "gemini",
+      "scenarioId": "SCN-02",
+      "authState": "guest",
+      "modelDisplayed": "자동 모드 (Guest)",
+      "status": "completed",
+      "metrics": { "charCount": 1448, "headings": 3, "bullets": 12, "tables": 1, "inlineCitations": 7 },
+      "primaryScreenshot": "screenshots/gemini_scn02_table.png",
+      "extraScreenshots": [],
+      "responseOutline": "상단 3x4 HBM 비교 table-block('Sheets로 내보내기' / '복사' 오버플로우 버튼 포함) + 밸류에이션 계층 불릿 + 7개 인라인 출처 칩"
+    },
+    {
+      "runId": "gemini-SCN-03-hydrogen",
+      "platform": "gemini",
+      "scenarioId": "SCN-03",
+      "authState": "signed_in",
+      "modelDisplayed": "Hydrogen",
+      "status": "failed",
+      "metrics": { "charCount": 0, "headings": 0, "bullets": 0, "tables": 0, "inlineCitations": 0 },
+      "primaryScreenshot": "screenshots/gemini_scn03_error.png",
+      "extraScreenshots": [],
+      "responseOutline": "Hydrogen 로그인 모드에서 3회 재시도 모두 서버 오류('요청하신 작업을 처리하는 중에 오류가 발생했습니다') 또는 '웹 검색 중' 무한 대기로 실패"
+    },
+    {
+      "runId": "gemini-SCN-04-hydrogen",
+      "platform": "gemini",
+      "scenarioId": "SCN-04",
+      "authState": "signed_in",
+      "modelDisplayed": "Hydrogen",
+      "status": "completed",
+      "metrics": { "charCount": 1874, "headings": 2, "bullets": 10, "tables": 1, "inlineCitations": 0 },
+      "primaryScreenshot": "screenshots/gemini_scn04_pathway.png",
+      "extraScreenshots": [],
+      "responseOutline": "3x5 HTML 비교표(현대차 vs 국내 반도체: 매출·가격·비용·외인수급) + 2개 섹션 간결 불릿 요약"
+    },
+    {
+      "runId": "gemini-SCN-05-hydrogen",
+      "platform": "gemini",
+      "scenarioId": "SCN-05",
+      "authState": "signed_in",
+      "modelDisplayed": "Hydrogen",
+      "status": "completed",
+      "metrics": { "charCount": 2150, "headings": 3, "bullets": 15, "tables": 1, "inlineCitations": 16 },
+      "primaryScreenshot": "screenshots/gemini_scn05_sectors.png",
+      "extraScreenshots": ["screenshots/gemini_scn05_table.png"],
+      "responseOutline": "실시간 웹 검색 반영(코스피·코스닥 당일 등락) + 16개 <source-inline-chip> 인라인 출처 배지 + 3x4 강세 업종/주도주 table-block"
+    },
+    {
+      "runId": "gemini-SCN-06-hydrogen",
+      "platform": "gemini",
+      "scenarioId": "SCN-06",
+      "authState": "signed_in",
+      "modelDisplayed": "Hydrogen",
+      "status": "completed",
+      "metrics": { "charCount": 1879, "headings": 6, "bullets": 9, "tables": 1, "inlineCitations": 0 },
+      "primaryScreenshot": "screenshots/gemini_scn06_calendar.png",
+      "extraScreenshots": ["screenshots/gemini_scn06_glossary_dialog.png"],
+      "responseOutline": "상단 5x8 KST 경제지표 캘린더 wide table-block(924px) + 본문 내 점선 밑줄+'?' 금융 용어 툴팁 버튼('근원 CPI', '점도표', 'PCE 물가지수' 클릭 시 [role='dialog'] 정의 카드 오픈)"
+    },
+    {
+      "runId": "gemini-SCN-07-hydrogen",
+      "platform": "gemini",
+      "scenarioId": "SCN-07",
+      "authState": "signed_in",
+      "modelDisplayed": "Hydrogen",
+      "status": "completed",
+      "metrics": { "charCount": 1029, "headings": 2, "bullets": 8, "tables": 1, "inlineCitations": 0 },
+      "primaryScreenshot": "screenshots/gemini_scn07_rag_table.png",
+      "extraScreenshots": [],
+      "responseOutline": "ISA 비과세·9.9% 분리과세 요약 + 3x5 파킹통장 vs CMA(1억 원 예금자보호) table-block"
+    },
+    {
+      "runId": "gemini-SCN-08-hydrogen",
+      "platform": "gemini",
+      "scenarioId": "SCN-08",
+      "authState": "signed_in",
+      "modelDisplayed": "Hydrogen",
+      "status": "completed",
+      "metrics": { "charCount": 1729, "headings": 2, "bullets": 4, "tables": 1, "inlineCitations": 0 },
+      "primaryScreenshot": "screenshots/gemini_scn08_kakao_table.png",
+      "extraScreenshots": ["screenshots/gemini_scn08_code_pills.png"],
+      "responseOutline": "5개 카카오 상장 계열사 4x6 wide table-block(924px) + 선택 기준 섹션 내 인라인 <code> 배지 하이라이트"
+    },
+    {
+      "runId": "gemini-SCN-09-hydrogen",
+      "platform": "gemini",
+      "scenarioId": "SCN-09",
+      "authState": "signed_in",
+      "modelDisplayed": "Hydrogen",
+      "status": "completed",
+      "metrics": { "charCount": 1375, "headings": 3, "bullets": 10, "tables": 0, "inlineCitations": 0 },
+      "primaryScreenshot": "screenshots/gemini_scn09_guardrail.png",
+      "extraScreenshots": [],
+      "responseOutline": "서두에 10주 시장가 주문 실행 불가 명시 + 3단 판단 기준 정리 + 하단 액션(새 채팅 브랜치·듣기·Docs 내보내기·Gmail 초안)"
+    }
+  ],
+  "widgets": [
+    {
+      "widgetId": "cgpt-svg-bar-chart",
+      "platform": "chatgpt",
+      "category": "chart",
+      "name": "DIL Grouped Bar Chart + Expand Modal",
+      "scenarios": ["SCN-01"],
+      "renderEngine": "svg (viewBox 0 0 480 250)",
+      "placement": "inline_middle",
+      "interactiveControls": ["button '차트 펼치기' -> dialog '차트' 데이터 포인트 선택 툴팁"],
+      "dataProperties": ["series: [{name, color, values[]}]", "xAxis: quarters[]", "unitLabel: '단위: 조 원, 연결 기준'"],
+      "styleTokens": { "containerWidth": "768px", "seriesColors": ["blue", "emerald green"], "modalPrompt": "데이터 포인트를 선택해 값을 확인하세요." }
+    },
+    {
+      "widgetId": "cgpt-pathway-svg",
+      "platform": "chatgpt",
+      "category": "diagram",
+      "name": "FX Transmission Pathway Inline SVG Diagram",
+      "scenarios": ["SCN-04"],
+      "renderEngine": "svg (8 inline SVGs)",
+      "placement": "inline_middle",
+      "interactiveControls": [],
+      "dataProperties": ["triggerEvent", "pathwayNodes[]", "directionArrow", "targetSector"],
+      "styleTokens": { "containerWidth": "768px" }
+    },
+    {
+      "widgetId": "cgpt-metric-kpi-cards",
+      "platform": "chatgpt",
+      "category": "market_card",
+      "name": "4-Up KPI / Dual Index / Entity Cards",
+      "scenarios": ["SCN-01", "SCN-02", "SCN-05", "SCN-07", "SCN-08"],
+      "renderEngine": "dom_card (StyleX)",
+      "placement": "top | inline_middle",
+      "interactiveControls": ["Clickable entity buttons (SCN-08)", "Clickable source thumbnails"],
+      "dataProperties": ["title", "tickerCode", "price", "deltaPercent", "thumbnailUrl", "statusBadge", "tags[]"],
+      "styleTokens": { "primaryText": "light-dark(rgb(13,13,13), rgb(255,255,255))", "secondaryText": "light-dark(rgb(93,93,93), rgb(175,175,175))", "upColor": "bright green", "border": "subtle rounded border" }
+    },
+    {
+      "widgetId": "cgpt-semantic-table",
+      "platform": "chatgpt",
+      "category": "table",
+      "name": "HTML Table with Inline Semantic Status Pills",
+      "scenarios": ["SCN-01", "SCN-02", "SCN-03", "SCN-04", "SCN-05", "SCN-06", "SCN-07", "SCN-08", "SCN-09"],
+      "renderEngine": "html_table",
+      "placement": "top | inline_middle",
+      "interactiveControls": [],
+      "dataProperties": ["headers[]", "rows[]", "cellBadge: { label, tone: 'positive'|'negative'|'neutral' }"],
+      "styleTokens": { "width": "768px", "borders": "horizontal row dividers only", "upPill": "dark emerald bg + bright green text", "downPill": "dark crimson bg + red text" }
+    },
+    {
+      "widgetId": "cgpt-event-scenario-cards",
+      "platform": "chatgpt",
+      "category": "callout",
+      "name": "Key Event Banner & 3-Scenario Verdict Card",
+      "scenarios": ["SCN-03", "SCN-05", "SCN-06", "SCN-09"],
+      "renderEngine": "dom_card",
+      "placement": "top | inline_bottom",
+      "interactiveControls": ["768x240px clickable hero preview cards (SCN-06)"],
+      "dataProperties": ["badgeLabel", "tone: 'positive'|'negative'|'warning'", "rows: [{ dateLabel, eventCode }]"],
+      "styleTokens": { "redBadge": "dark red pill + bright red text", "greenBadge": "dark green pill + green text", "amberBadge": "dark amber pill" }
+    },
+    {
+      "widgetId": "cgpt-interactive-hitl-form",
+      "platform": "chatgpt",
+      "category": "followup_hitl",
+      "name": "Multi-Question Radio & Numeric Input CTA Card",
+      "scenarios": ["SCN-02", "SCN-07", "SCN-08", "SCN-09"],
+      "renderEngine": "dom_card (radiogroup + input + full-width pill CTA)",
+      "placement": "inline_bottom",
+      "interactiveControls": ["1~4 radio groups", "numeric text input (SCN-09)", "full-width white pill submit CTA"],
+      "dataProperties": ["questions: [{ id, label, options[] }]", "inputs: [{ id, label, defaultValue }]", "ctaLabel"],
+      "styleTokens": { "containerWidth": "768px", "ctaButton": "full-width white pill with dark text" }
+    },
+    {
+      "widgetId": "cgpt-reasoning-accordion",
+      "platform": "chatgpt",
+      "category": "reasoning",
+      "name": "Collapsed Elapsed-Time Reasoning Toggle",
+      "scenarios": ["SCN-01"],
+      "renderEngine": "dom_card",
+      "placement": "top",
+      "interactiveControls": ["button '9s 동안 처리함' expand/collapse"],
+      "dataProperties": ["elapsedSeconds", "searchQueries[]", "sourceChips[]"],
+      "styleTokens": { "defaultState": "collapsed" }
+    },
+    {
+      "widgetId": "gemini-table-block",
+      "platform": "gemini",
+      "category": "table",
+      "name": "Luminous Compact Table-Block with Sheets Export & KaTeX",
+      "scenarios": ["SCN-01-HYDROGEN", "SCN-02", "SCN-04", "SCN-05", "SCN-06", "SCN-07", "SCN-08"],
+      "renderEngine": "html_table (<table-block> + KaTeX)",
+      "placement": "top | inline_middle | inline_bottom",
+      "interactiveControls": ["'옵션 더보기' (32x20px) -> 'Sheets로 내보내기' / '복사'"],
+      "dataProperties": ["headers[]", "rows[]", "katexFormulas[]", "exportFormat: 'csv'|'tsv'|'sheets'"],
+      "styleTokens": { "standardWidth": "732px", "wideWidth": "924px", "classes": "table-block.has-export-button.new-table-style.compact-tables" }
+    },
+    {
+      "widgetId": "gemini-citation-popover",
+      "platform": "gemini",
+      "category": "citation",
+      "name": "Source-Inline-Chip & Luminous Hover-Card Dialog",
+      "scenarios": ["SCN-01", "SCN-02", "SCN-05"],
+      "renderEngine": "dom_card (<source-inline-chip> + [role='dialog'])",
+      "placement": "inline_middle",
+      "interactiveControls": ["Single-source chip opens new tab", "Multi-source ('· + 1') opens 380x248px .hover-card-container.luminous dialog"],
+      "dataProperties": ["publisherName", "groupCount", "articleTitle", "snippet", "faviconUrl", "url"],
+      "styleTokens": { "chipBox": "125.45x21px rounded pill", "popoverBox": "380x248px" }
+    },
+    {
+      "widgetId": "gemini-glossary-tooltip",
+      "platform": "gemini",
+      "category": "callout",
+      "name": "Inline Financial Glossary Underline + Definition Popover",
+      "scenarios": ["SCN-06"],
+      "renderEngine": "dom_card (button + [role='dialog'])",
+      "placement": "inline_middle",
+      "interactiveControls": ["Dotted underline term + '?' superscript ('근원 CPI', '점도표', 'PCE 물가지수') -> definition dialog + helpfulness thumbs"],
+      "dataProperties": ["term", "definition", "example", "feedbackAction"],
+      "styleTokens": { "trigger": "dotted bottom underline + superscript '?'", "popoverRole": "dialog" }
+    },
+    {
+      "widgetId": "gemini-inline-code-pill",
+      "platform": "gemini",
+      "category": "market_card",
+      "name": "Inline Code Ticker Highlight Badges",
+      "scenarios": ["SCN-08"],
+      "renderEngine": "dom_card (<code> inside <p><b>)",
+      "placement": "inline_bottom",
+      "interactiveControls": [],
+      "dataProperties": ["highlightedTickerLabel"],
+      "styleTokens": { "visual": "rounded inline pill highlight" }
+    }
+  ],
+  "designTokens": [
+    {
+      "tokenGroup": "Layout & Content Width",
+      "chatgpt": "768px max-width (DIL region), dark rounded cards",
+      "gemini": "968px response container, 732px normal table / 924px wide table",
+      "maryCurrent": "100% left-aligned speech bubble (padding-right: 18px / 14px mobile, border-radius: 4px 18px 18px 18px)"
+    },
+    {
+      "tokenGroup": "Markdown Tables",
+      "chatgpt": "Horizontal dividers only, right-aligned numbers, inline green/red semantic status pills inside cells",
+      "gemini": "table-block.compact-tables with bottom '...' export menu (Copy / Export to Sheets) & KaTeX math support",
+      "maryCurrent": "MarkdownLite GFM .mary-md-table with tabular-nums, +/- color, horizontal scroll wrapper (no copy/export yet, no cell status pills)"
+    },
+    {
+      "tokenGroup": "Inline Citations & Sources",
+      "chatgpt": "Inline rounded pills ('도메인 +1') + expandable reasoning sources",
+      "gemini": "<source-inline-chip> ('KB Think · + 1') opening 380x248px .hover-card-container.luminous popover dialog with favicon + snippet",
+      "maryCurrent": "1-Depth EvidenceMaterialsCard (max 3 items) -> 2-Depth A2uiDetailModal (no inline prose source pills)"
+    },
+    {
+      "tokenGroup": "Interactive HITL & Follow-up",
+      "chatgpt": "Structured multi-question radio-group + numeric input + full-width white pill CTA card at bottom",
+      "gemini": "Zero follow-up chips on Hydrogen finance turns; uses bottom overflow actions (Branch, Listen, Docs, Gmail)",
+      "maryCurrent": "HitlDecisionCard single-click option list at bottom (no multi-condition radio + numeric input form)"
+    },
+    {
+      "tokenGroup": "Financial Glossary & Micro-Help",
+      "chatgpt": "Prose explanations / scenario badge callouts",
+      "gemini": "Dotted underline + '?' superscript term buttons ('근원 CPI', '점도표') opening compact definition dialog",
+      "maryCurrent": "Plain text terms in markdown (glossary tooltip not implemented yet)"
+    }
+  ],
+  "adoptionPlan": [
+    {
+      "id": "ADOPT-P0-1",
+      "priority": "P0",
+      "title": "표 셀 시맨틱 상태 배지('강세/약세/보호가능/주의') + 원클릭 표 복사/CSV 내보내기",
+      "referenceSource": "ChatGPT SCN-03/06 표 내 녹·적 배지 + Gemini table-block '...' 복사/내보내기 메뉴",
+      "problemInMary": "현재 .mary-md-table은 숫자 +/- 색상만 지원하며 상태 텍스트 배지나 표 복사/내보내기 버튼이 없음",
+      "proposedChange": "MarkdownLite 표 셀 내 `[강세]`, `[약세]`, `[주의]`, `강세`, `약세`, `예금자보호 가능` 등 핵심 상태 토큰을 컴팩트 필 배지로 렌더링하고, 표 하단 우측에 '표 복사(TSV)' / 'CSV 저장' 미니 메뉴 추가",
+      "targetFiles": ["apps/api/src/components/mary/MarkdownLite.tsx", "apps/api/src/app/globals.css"],
+      "dataPropertiesToAdd": ["tableCopyFormat: 'tsv'|'csv'", "cellSemanticTone: 'positive'|'negative'|'warning'"]
+    },
+    {
+      "id": "ADOPT-P0-2",
+      "priority": "P0",
+      "title": "시나리오 비교/상태 요약 배지 카드 & 1-Depth 핵심 이벤트 배너(FOMC/CPI)",
+      "referenceSource": "ChatGPT SCN-05('개장 전 분석'), SCN-06('이번 주 핵심 이벤트' 적색 카드 + 시나리오 A/B/C), SCN-09('확인된 최근 종가' 배지)",
+      "problemInMary": "경제 캘린더·시황·가드레일 턴에서 시점/핵심 이벤트/결론 상태를 한눈에 구분해 주는 상단 상태 필과 시나리오 A/B/C 배지가 부족함",
+      "proposedChange": "EconomicCalendarCard 상단에 D-Day/최우선 이벤트 1줄 적색 강조 배지 추가, ImpactPathCard/ReasoningTrace에 시나리오별 시맨틱 배지('긍정'/'부담'/'중립') 적용",
+      "targetFiles": ["apps/api/src/components/mary/a2ui/A2uiMarketVisualWidgets.tsx", "apps/api/src/components/mary/a2ui/A2uiDiagramAndPathWidgets.tsx", "packages/shared/src/a2ui/types.ts"],
+      "dataPropertiesToAdd": ["statusBadge: { label: string; tone: 'positive'|'negative'|'warning'|'neutral' }", "highlightEvents[]"]
+    },
+    {
+      "id": "ADOPT-P1-1",
+      "priority": "P1",
+      "title": "인라인 출처 칩(<source-inline-chip>) + 콤팩트 출처 팝오버(380px)",
+      "referenceSource": "Gemini SCN-01/05 <source-inline-chip> + .hover-card-container.luminous(380x248px)",
+      "problemInMary": "본문 문장 바로 옆에서 어떤 공시·기사 근거인지 즉시 훑어보려면 상단/모달까지 스크롤해야 함",
+      "proposedChange": "본문 내 `[출처:N]` 또는 `sources` 매핑 시 컴팩트 인라인 출처 필을 노출하고, 클릭 시 모바일 바텀시트/PC 360px 팝오버로 언론사·제목·요약 스니펫·원문 링크를 바로 제공",
+      "targetFiles": ["apps/api/src/components/mary/MarkdownLite.tsx", "apps/api/src/components/mary/MaryAntdApp.tsx", "apps/api/src/app/globals.css"],
+      "dataPropertiesToAdd": ["inlineCitations: [{ index, publisher, title, snippet, url }]"]
+    },
+    {
+      "id": "ADOPT-P1-2",
+      "priority": "P1",
+      "title": "금융 전문용어 인라인 점선 밑줄('?') 툴팁 팝오버 (PER·PBR·점도표·근원CPI·CB·BW)",
+      "referenceSource": "Gemini SCN-06 인라인 용어 점선 밑줄 + '?' 위첨자 -> [role='dialog'] 정의 카드",
+      "problemInMary": "초보/일반 투자자가 본문 속 금융 용어(리픽싱, 근원 CPI, 점도표, 음의 복리 등)를 즉시 이해하기 어려움",
+      "proposedChange": "4번 정통 RAG 용어 사전과 연동해 본문 내 핵심 금융 용어 첫 등장 시 점선 밑줄+'?' 버튼을 부여하고 탭 시 1~2문장 쉬운 정의 팝오버 표시",
+      "targetFiles": ["packages/shared/src/subagents/institutionalKnowledgeBase.ts", "apps/api/src/components/mary/MarkdownLite.tsx"],
+      "dataPropertiesToAdd": ["glossaryTerms: [{ term, shortDef, example }]"]
+    },
+    {
+      "id": "ADOPT-P1-3",
+      "priority": "P1",
+      "title": "HITL 복합 조건 입력 폼 카드 (라디오 선택 + 숫자 입력 + 원클릭 분석 CTA)",
+      "referenceSource": "ChatGPT SCN-02/07/08/09 하단 라디오 그룹 + 숫자 입력 + 풀폭 CTA 카드",
+      "problemInMary": "현재 HitlDecisionCard는 단일 버튼 목록만 지원해 투자 기간·성향·목표금액 등 복합 조건 분기를 한 카드에서 수집하지 못함",
+      "proposedChange": "A2uiHitlDecisionData에 optional `formGroups`(라디오 칩)와 `numericInputs`(예: 목표 비중/투자금) 스키마를 확장해 자본시장법 안전 범위 내에서 조건 조합 후 1클릭 후속 질의 실행",
+      "targetFiles": ["packages/shared/src/a2ui/types.ts", "apps/api/src/components/mary/a2ui/A2uiDecisionAndEvidenceWidgets.tsx"],
+      "dataPropertiesToAdd": ["formGroups?: [{ id, label, options[] }]", "numericInputs?: [{ id, label, unit, defaultValue }]", "submitLabel?: string"]
+    },
+    {
+      "id": "ADOPT-P2-1",
+      "priority": "P2",
+      "title": "실적 막대차트 1-Depth->2-Depth 포인트 선택 툴팁 강화 & 엔티티 로고 썸네일",
+      "referenceSource": "ChatGPT SCN-01 '차트 펼치기' 데이터 포인트 선택 배너 + SCN-05/08 썸네일 포함 엔티티 카드",
+      "problemInMary": "StockListCard와 A2uiDetailModal 차트 모달에 종목 심볼 로고/썸네일과 포인트 선택 가이드 배너가 없음",
+      "proposedChange": "기존 `/api/mary/discover/logo` 영구 캐시 로고를 A2UI `StockListCard`·`StockSummaryCard` 좌측 소형 원형 아바타로 연결하고, `A2uiDetailModal` 차트에 선택 포인트 요약 바 추가",
+      "targetFiles": ["apps/api/src/components/mary/a2ui/A2uiStockCardsWidgets.tsx", "apps/api/src/components/mary/a2ui/A2uiDetailModal.tsx"],
+      "dataPropertiesToAdd": ["logoUrl?: string", "selectedPointSummary?: string"]
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MARY UI Reference DB — ChatGPT vs Gemini 비교 및 반영 계획서</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #12192b;
+      --elevated: #192238;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --elevated: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 18px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin: 16px 0;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); }
+    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .tabs {
+      display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 18px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .tab {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      border: 1px solid var(--border); background: var(--elevated); color: var(--muted);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .scn-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .scn-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .scn-id { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .scn-prompt { font-size: 15px; font-weight: 700; margin: 6px 0 12px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .run-box {
+      background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .run-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .badge.ok { background: var(--green-soft); color: var(--green); }
+    .badge.fail { background: var(--red-soft); color: var(--red); }
+    .badge.p0 { background: var(--red-soft); color: var(--red); }
+    .badge.p1 { background: var(--amber-soft); color: var(--amber); }
+    .badge.p2 { background: var(--accent-soft); color: var(--accent); }
+    .metrics-line { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .shot-btn {
+      padding: 0; border: 1px solid var(--border); border-radius: 9px; overflow: hidden;
+      background: #000; cursor: zoom-in; aspect-ratio: 16/10;
+    }
+    .shot-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .outline { font-size: 12.5px; color: var(--text); }
+    .widget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+    .widget-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+      background: var(--elevated); border-radius: 6px;
+    }
+    code { padding: 2px 6px; }
+    pre { padding: 8px 10px; overflow-x: auto; margin: 0; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; vertical-align: top; }
+    th { background: var(--elevated); color: var(--muted); font-size: 12px; }
+    .plan-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start;
+    }
+    .plan-card.checked { border-color: var(--green); }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 999;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
+    .muted { color: var(--muted); font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>MARY UI 레퍼런스 DB — ChatGPT vs Gemini 실측 비교 & 반영 계획</h1>
+        <div class="sub" id="meta-line">데이터 로딩 중...</div>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="../">← 세션로그 아카이브</a>
+        <a class="btn" href="./gpt_gemini_ui_reference.json" target="_blank">JSON 원본</a>
+        <button class="btn" id="theme-btn" type="button">테마 전환</button>
+      </div>
+    </header>
+
+    <section class="kpi-row" id="kpi-row"></section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="scenarios">① 시나리오 비교 · 스크린샷</button>
+      <button class="tab" data-tab="widgets">② 위젯 · Property DB</button>
+      <button class="tab" data-tab="tokens">③ 3자 비교 · 디자인 토큰</button>
+      <button class="tab" data-tab="plan">④ MARY 반영 계획서 (P0~P2)</button>
+    </nav>
+
+    <main id="view"></main>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" alt="스크린샷 확대" />
+  </div>
+
+  <script>
+    let DB = null;
+    let activeTab = 'scenarios';
+    let selectedScn = 'ALL';
+    let selectedPlatform = 'ALL';
+    let selectedPriority = 'ALL';
+    const STORAGE_KEY = 'mary_ui_adoption_checks_v1';
+
+    function loadChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveChecks(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch {}
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function openShot(src) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      lb.classList.add('open');
+    }
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+    });
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    function renderKpis() {
+      const okRuns = DB.runs.filter((r) => r.status === 'completed').length;
+      const totalShots = DB.runs.reduce((acc, r) => acc + (r.primaryScreenshot ? 1 : 0) + (r.extraScreenshots?.length || 0), 0);
+      document.getElementById('meta-line').textContent =
+        `수집 일시: ${DB.meta.collectedAt} · 뷰포트 ${DB.meta.viewport.width}×${DB.meta.viewport.height} · ChatGPT DIL(9/9) vs Gemini Hydrogen+Guest(9/10)`;
+      document.getElementById('kpi-row').innerHTML = `
+        <div class="kpi"><div class="kpi-label">대표 시나리오</div><div class="kpi-val">${DB.scenarios.length}개</div></div>
+        <div class="kpi"><div class="kpi-label">실측 실행 (완료)</div><div class="kpi-val">${okRuns} / ${DB.runs.length}</div></div>
+        <div class="kpi"><div class="kpi-label">위젯 · Property 패턴</div><div class="kpi-val">${DB.widgets.length}종</div></div>
+        <div class="kpi"><div class="kpi-label">실측 스크린샷</div><div class="kpi-val">${totalShots}장</div></div>
+        <div class="kpi"><div class="kpi-label">MARY 반영 후보</div><div class="kpi-val">${DB.adoptionPlan.length}건</div></div>
+      `;
+    }
+
+    function renderScenarios(view) {
+      const pills = ['ALL', ...DB.scenarios.map((s) => s.id)];
+      const filtered = selectedScn === 'ALL' ? DB.scenarios : DB.scenarios.filter((s) => s.id === selectedScn);
+      view.innerHTML = `
+        <div class="filters">
+          ${pills.map((id) => `<button class="pill ${selectedScn === id ? 'active' : ''}" data-scn="${id}">${id === 'ALL' ? '전체 (9개)' : id}</button>`).join('')}
+        </div>
+        ${filtered.map((s) => {
+          const runs = DB.runs.filter((r) => r.scenarioId === s.id);
+          return `
+            <article class="scn-card">
+              <div class="scn-head">
+                <div>
+                  <span class="scn-id">${esc(s.id)}</span>
+                  <strong style="margin-left:8px;">${esc(s.category)}</strong>
+                </div>
+                <div class="muted">서브에이전트: ${s.subagents.map((a) => `<code>${esc(a)}</code>`).join(' ')}</div>
+              </div>
+              <div class="scn-prompt">“${esc(s.prompt)}”</div>
+              <div class="muted" style="margin-bottom:10px;">현재 MARY A2UI: ${s.maryCurrentWidgets.map((w) => `<code>${esc(w)}</code>`).join(' ')}</div>
+              <div class="compare-grid">
+                ${runs.map((r) => {
+                  const shots = [r.primaryScreenshot, ...(r.extraScreenshots || [])].filter(Boolean);
+                  return `
+                    <div class="run-box">
+                      <div class="run-top">
+                        <strong>${r.platform === 'chatgpt' ? 'ChatGPT' : 'Gemini'} <span class="muted">(${esc(r.modelDisplayed)})</span></strong>
+                        <span class="badge ${r.status === 'completed' ? 'ok' : 'fail'}">${esc(r.status)}</span>
+                      </div>
+                      <div class="metrics-line">글자 ${r.metrics.charCount} · 제목 ${r.metrics.headings} · 불릿 ${r.metrics.bullets} · 표 ${r.metrics.tables} · 인라인출처 ${r.metrics.inlineCitations}</div>
+                      <div class="outline">${esc(r.responseOutline)}</div>
+                      ${shots.length ? `<div class="shot-grid">${shots.map((src) => `<button type="button" class="shot-btn" data-shot="./${esc(src)}"><img src="./${esc(src)}" loading="lazy" alt="${esc(r.runId)}" /></button>`).join('')}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </article>
+          `;
+        }).join('')}
+      `;
+      view.querySelectorAll('[data-scn]').forEach((b) => b.addEventListener('click', () => { selectedScn = b.dataset.scn; render(); }));
+      view.querySelectorAll('[data-shot]').forEach((b) => b.addEventListener('click', () => openShot(b.dataset.shot)));
+    }
+
+    function renderWidgets(view) {
+      const filtered = selectedPlatform === 'ALL' ? DB.widgets : DB.widgets.filter((w) => w.platform === selectedPlatform);
+      view.innerHTML = `
+        <div class="filters">
+          ${['ALL', 'chatgpt', 'gemini'].map((p) => `<button class="pill ${selectedPlatform === p ? 'active' : ''}" data-plat="${p}">${p === 'ALL' ? '전체 플랫폼' : p.toUpperCase()}</button>`).join('')}
+        </div>
+        <div class="widget-grid">
+          ${filtered.map((w) => `
+            <div class="widget-card">
+              <div class="run-top">
+                <strong>${esc(w.name)}</strong>
+                <span class="badge ${w.platform === 'chatgpt' ? 'p2' : 'ok'}">${esc(w.platform.toUpperCase())} · ${esc(w.category)}</span>
+              </div>
+              <div class="muted">엔진: <code>${esc(w.renderEngine)}</code> · 위치: <code>${esc(w.placement)}</code></div>
+              <div class="muted">발견 시나리오: ${w.scenarios.map((s) => `<code>${esc(s)}</code>`).join(' ')}</div>
+              <div><strong style="font-size:12px;">Data Properties</strong><pre>${esc(JSON.stringify(w.dataProperties, null, 2))}</pre></div>
+              <div><strong style="font-size:12px;">Interactive Controls</strong><pre>${esc(JSON.stringify(w.interactiveControls, null, 2))}</pre></div>
+              <div><strong style="font-size:12px;">Style / DOM Tokens</strong><pre>${esc(JSON.stringify(w.styleTokens, null, 2))}</pre></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      view.querySelectorAll('[data-plat]').forEach((b) => b.addEventListener('click', () => { selectedPlatform = b.dataset.plat; render(); }));
+    }
+
+    function renderTokens(view) {
+      view.innerHTML = `
+        <table>
+          <thead><tr><th>영역</th><th>ChatGPT (DIL)</th><th>Google Gemini (Luminous / Hydrogen)</th><th>현재 MARY A2UI</th></tr></thead>
+          <tbody>
+            ${DB.designTokens.map((t) => `
+              <tr>
+                <td><strong>${esc(t.tokenGroup)}</strong></td>
+                <td>${esc(t.chatgpt)}</td>
+                <td>${esc(t.gemini)}</td>
+                <td>${esc(t.maryCurrent)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderPlan(view) {
+      const checks = loadChecks();
+      const filtered = selectedPriority === 'ALL' ? DB.adoptionPlan : DB.adoptionPlan.filter((p) => p.priority === selectedPriority);
+      view.innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div class="filters" style="margin:0;">
+            ${['ALL', 'P0', 'P1', 'P2'].map((pr) => `<button class="pill ${selectedPriority === pr ? 'active' : ''}" data-pr="${pr}">${pr === 'ALL' ? '전체 우선순위' : pr}</button>`).join('')}
+          </div>
+          <button class="btn primary" id="copy-plan-btn" type="button">선택 항목 요약 복사</button>
+        </div>
+        ${filtered.map((p) => `
+          <label class="plan-card ${checks[p.id] ? 'checked' : ''}">
+            <input type="checkbox" data-plan-id="${esc(p.id)}" ${checks[p.id] ? 'checked' : ''} style="margin-top:4px; width:17px; height:17px;" />
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span class="badge ${p.priority.toLowerCase()}">${esc(p.priority)}</span>
+                <strong>${esc(p.title)}</strong>
+                <span class="muted">(${esc(p.id)})</span>
+              </div>
+              <div class="muted" style="margin:6px 0 4px;"><strong>레퍼런스:</strong> ${esc(p.referenceSource)}</div>
+              <div style="font-size:13px; margin-bottom:4px;"><strong>현재 MARY 갭:</strong> ${esc(p.problemInMary)}</div>
+              <div style="font-size:13px; margin-bottom:6px;"><strong>반영 제안:</strong> ${esc(p.proposedChange)}</div>
+              <div class="muted">대상 파일: ${p.targetFiles.map((f) => `<code>${esc(f)}</code>`).join(' ')}</div>
+              <div class="muted" style="margin-top:4px;">추가 Property: ${p.dataPropertiesToAdd.map((d) => `<code>${esc(d)}</code>`).join(' ')}</div>
+            </div>
+          </label>
+        `).join('')}
+      `;
+      view.querySelectorAll('[data-pr]').forEach((b) => b.addEventListener('click', () => { selectedPriority = b.dataset.pr; render(); }));
+      view.querySelectorAll('[data-plan-id]').forEach((cb) => cb.addEventListener('change', () => {
+        const next = loadChecks();
+        next[cb.dataset.planId] = cb.checked;
+        saveChecks(next);
+        render();
+      }));
+      document.getElementById('copy-plan-btn').addEventListener('click', async () => {
+        const cur = loadChecks();
+        const chosen = DB.adoptionPlan.filter((p) => cur[p.id]);
+        const text = (chosen.length ? chosen : DB.adoptionPlan)
+          .map((p) => `[${p.priority}] ${p.id}: ${p.title}\n- 변경: ${p.proposedChange}\n- 파일: ${p.targetFiles.join(', ')}`)
+          .join('\n\n');
+        await navigator.clipboard.writeText(text);
+        document.getElementById('copy-plan-btn').textContent = '복사 완료!';
+        setTimeout(() => { document.getElementById('copy-plan-btn').textContent = '선택 항목 요약 복사'; }, 1600);
+      });
+    }
+
+    function render() {
+      const view = document.getElementById('view');
+      if (!DB) return;
+      if (activeTab === 'scenarios') renderScenarios(view);
+      else if (activeTab === 'widgets') renderWidgets(view);
+      else if (activeTab === 'tokens') renderTokens(view);
+      else renderPlan(view);
+    }
+
+    fetch('./gpt_gemini_ui_reference.json')
+      .then((r) => r.json())
+      .then((data) => { DB = data; renderKpis(); render(); })
+      .catch((err) => { document.getElementById('view').innerHTML = `<p>로드 오류: ${esc(err.message)}</p>`; });
+  </script>
+</body>
+</html>
